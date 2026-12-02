@@ -19,6 +19,7 @@ function HeaderLogo({ onDark }) {
     <Link to="/" aria-label="Ahed – always ahead, home" className="grid shrink-0">
       <Image
         src="/img/logo-inverse.webp"
+        sizes="160px"
         alt=""
         width={640}
         height={193}
@@ -27,6 +28,7 @@ function HeaderLogo({ onDark }) {
       />
       <Image
         src="/img/logo.webp"
+        sizes="160px"
         alt=""
         width={640}
         height={193}

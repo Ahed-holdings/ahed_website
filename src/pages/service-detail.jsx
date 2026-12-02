@@ -112,7 +112,13 @@ export default function ServicePage() {
               </p>
             </div>
             <div className="relative min-h-80">
-              <Image src={service.image} alt="" fill className="object-cover" />
+              <Image
+                src={service.image}
+                sizes="(min-width: 1080px) 420px, (min-width: 900px) 38vw, 100vw"
+                alt=""
+                fill
+                className="object-cover"
+              />
             </div>
           </div>
 

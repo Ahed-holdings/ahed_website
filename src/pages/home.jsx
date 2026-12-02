@@ -129,7 +129,7 @@ export default function HomePage() {
           <h1 className="animate-fade-up text-hero-title [animation-delay:80ms]">
             <span className="block sm:whitespace-nowrap">Want to Build a Stronger Business?</span>{" "}
             <span className="block sm:whitespace-nowrap">
-              We Prepares you to <span className="whitespace-nowrap text-inverse-accent">Next Level.</span>
+              We Prepare You for the <span className="whitespace-nowrap text-inverse-accent">Next Level</span>
             </span>
           </h1>
           <p className="max-w-[52ch] animate-fade-up text-lead-lg text-inverse-muted [animation-delay:160ms]">
