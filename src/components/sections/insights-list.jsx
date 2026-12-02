@@ -87,11 +87,12 @@ const catClass = "text-eyebrow font-semibold uppercase text-inverse-accent";
  */
 const photoCard = cx(cardClass, "relative isolate flex flex-col justify-end overflow-hidden text-inverse-foreground");
 
-function CardPhoto({ src }) {
+function CardPhoto({ src, sizes }) {
   return (
     <>
       <Image
         src={src}
+        sizes={sizes}
         alt=""
         fill
         className="-z-20 object-cover transition-transform duration-900 ease-out-expo group-hover:scale-105"
@@ -136,7 +137,7 @@ export function InsightsList() {
 
       {show(featured.cat) && (
         <Link to="#" data-inverse className={cx(photoCard, "mb-6 min-h-[400px] md:min-h-[460px]")}>
-          <CardPhoto src={featured.image} />
+          <CardPhoto src={featured.image} sizes="(min-width: 1280px) 1200px, 100vw" />
           <div className="grid max-w-[44rem] gap-4 p-7 sm:p-10 md:p-12">
             <span className={catClass}>{featured.label}</span>
             <h2 className="text-[1.75rem] leading-[1.12] tracking-[-0.025em] transition-colors duration-280 group-hover:text-inverse-accent sm:text-[2.25rem]">
@@ -152,7 +153,7 @@ export function InsightsList() {
       <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
         {visible.map((a) => (
           <Link key={a.title} to="#" data-inverse className={cx(photoCard, "min-h-[340px]")}>
-            <CardPhoto src={a.image} />
+            <CardPhoto src={a.image} sizes="(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw" />
             <div className="grid gap-3 p-6 sm:p-7">
               <span className={catClass}>{a.label}</span>
               <h3 className="text-h3 transition-colors duration-280 group-hover:text-inverse-accent">{a.title}</h3>

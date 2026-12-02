@@ -35,6 +35,7 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt = "" }) {
           >
             <Image
               src={image}
+              sizes="(min-width: 720px) 45vw, 100vw"
               alt={imageAlt}
               fill
               priority

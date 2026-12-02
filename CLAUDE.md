@@ -56,7 +56,12 @@ Decorative duplicates (outcome photo, Insights cards) keep alt="". Add social pr
   font preload (Manrope latin) and `modulepreload` links for that page's chunks (from `dist/.vite/manifest.json`,
   `build.manifest` in vite.config.js). The site menu's panel and underlays stay `visibility:hidden` until GSAP has moved
   them off-screen (`.sm-scope[data-ready]`); without that, the pre-rendered open menu flashed over the page on load.
-  `Grainient` starts WebGL only after `load` + idle.
+  `Grainient` starts WebGL only after `load` + idle, and **only with hardware graphics** (`failIfMajorPerformanceCaveat`
+  + a software-renderer check): PageSpeed's test machine has no GPU, so the animation ran in software and caused
+  ~25 s Total Blocking Time (score 61 with FCP/LCP already ~0.5–0.9 s). Without a GPU the navy fallback shows.
+  Responsive images: `Image` takes `sizes` and adds a `srcSet` from the `variants` map in `image.jsx` (480/800px copies
+  of the six service photos, 320px copies of both logos in `public/img`, made from the originals with Pillow).
+  Always pass `sizes` for these images; add variants + a map entry for any new large image.
 - `npm run build` also writes `robots.txt` (also disallows `/_pages/`) and `sitemap.xml` (`seoFiles` in `vite.config.js`,
   from the same page list). Address = Netlify's `URL` env (the custom domain once connected), else `site.url` in `lib/site.js`.
 - Caching (`netlify.toml`): `/assets/*` 1 year immutable (hashed names); `/img/*` 1 day then revalidate (give a
@@ -125,7 +130,7 @@ URLs: `/about`, `/services/strategy-advisory`, … (old `*.html` URLs redirect v
   for full-screen heroes.
   - Home: text only (eyebrow, headline, intro, two buttons), one screen tall, vertically centred over the animated
     gradient. No photo slider or pillars list (removed on request).
-    Headline: exactly two lines from `sm` ("Want to Build a Stronger Business?" / "AHED Prepare you for What’s Next."),
+    Headline: exactly two lines from `sm` ("Want to Build a Stronger Business?" / "We Prepare You for the Next Level", client-approved wording, "Next Level" in gold),
     sized by `text-hero-title` (index.css) to fit the hero width (container query, 100cqi / 15.5 because the longer line
     is ~15.2em, max 5rem ≈ 80px, capped by 10svh; re-measure the divisor if the wording changes);
     on phones each sentence starts its own line and wraps. Intro uses `text-lead-lg`.

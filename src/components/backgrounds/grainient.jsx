@@ -331,11 +331,19 @@ const Grainient = ({
       alpha: false,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
+      // Ahed change (performance): no context when the browser would draw WebGL in software (no graphics chip, e.g.
+      // headless test machines like PageSpeed Insights, or blocklisted GPUs): animating there ties up the main
+      // thread for every frame. The hero's plain navy background shows instead, as with no WebGL2.
+      failIfMajorPerformanceCaveat: true
     });
     // Ahed change: the canvas starts invisible and is only shown once it has drawn, so when WebGL2 is
     // missing, fails, or the context is lost, the parent's background shows instead of a blank canvas.
     if (!container || !canvas || !gl || gl.isContextLost()) return undefined;
+    // Ahed change (performance): some browsers still hand out a software context; skip those too.
+    const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(gl.getParameter(rendererInfo ? rendererInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return undefined;
 
     const field = link(gl, FIELD);
     const composite = link(gl, COMPOSITE);

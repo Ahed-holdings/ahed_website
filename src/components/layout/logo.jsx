@@ -8,6 +8,7 @@ export function Logo({ inverse, priority, className = "h-11" }) {
     <Link to="/" aria-label="Ahed – always ahead, home" className="inline-flex shrink-0">
       <Image
         src={inverse ? "/img/logo-inverse.webp" : "/img/logo.webp"}
+        sizes="160px"
         alt="AHED – always ahead"
         width={640}
         height={193}
