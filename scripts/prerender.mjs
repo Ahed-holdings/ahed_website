@@ -27,7 +27,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = `${root}dist/`;
 const ssrEntry = `${root}dist-ssr/entry-server.js`;
 
-const { render, pages, services, site } = await import(pathToFileURL(ssrEntry).href);
+const { render, pages, services, site, cities } = await import(pathToFileURL(ssrEntry).href);
 
 const origin = (process.env.URL || site.url).replace(/\/$/, "");
 const template = readFileSync(`${dist}index.html`, "utf8");
@@ -45,6 +45,7 @@ const fontFile = Object.values(manifest)
 const pageModule = (path) => {
   if (path === "/") return "src/pages/home.jsx";
   if (path.startsWith("/services/")) return "src/pages/service-detail.jsx";
+  if (cities.some((c) => c.path === path)) return "src/pages/city.jsx";
   const name = path.slice(1);
   return manifest[`src/pages/${name}.jsx`] ? `src/pages/${name}.jsx` : "src/pages/not-found.jsx";
 };
@@ -78,6 +79,7 @@ const setMetaContent = (html, attr, key, value) => {
 const organization = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
+  "@id": `${origin}/#organization`,
   name: site.name,
   alternateName: site.brand,
   slogan: site.slogan,
@@ -145,6 +147,46 @@ async function page(path) {
         itemListElement: trail.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
       }),
     );
+    // City pages: the business as serving that city (with its services), and the page's FAQ
+    const city = cities.find((c) => c.path === path);
+    if (city) {
+      head.push(
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "@id": `${origin}/#organization`,
+          name: site.name,
+          alternateName: site.brand,
+          url: `${origin}/`,
+          logo: `${origin}/icon.png`,
+          email: site.email,
+          telephone: site.phone.replace(/\s+/g, ""),
+          description: city.metaDescription,
+          areaServed: [
+            { "@type": "City", name: city.name },
+            ...(city.region ? [{ "@type": "AdministrativeArea", name: `${city.region} district` }] : []),
+          ],
+          makesOffer: city.services.map((cs) => {
+            const s = services.find((x) => x.slug === cs.slug);
+            return {
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.title, description: s.summary, url: `${origin}/services/${s.slug}` },
+            };
+          }),
+        }),
+      );
+      head.push(
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: city.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      );
+    }
     // Service pages: what the service is, who provides it and where
     if (service) {
       head.push(

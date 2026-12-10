@@ -64,7 +64,7 @@ place**. Right now the site barely mentions the cities in its titles and text.
 - [x] Expertise keywords (knowsAbout) in the business details (hidden)
 
 **1b. One page per city** (strongest on-site step for local search)
-- [ ] /business-consultant-kochi
+- [x] /business-consultant-kochi (built Dec 2026; text approved, see docs/drafts/kochi-page.md)
 - [ ] /business-consultant-kottayam
 - [ ] /business-consultant-ahmedabad
 
@@ -72,7 +72,7 @@ Each page is **genuinely different** (local business types, how Ahed works there
 a contact button). Copy-paste pages with the city name swapped are ignored by Google.
 
 **1c. Links between pages**
-- [ ] City names in the footer linking to the city pages
+- [ ] City names in the footer linking to the city pages (Kochi done; the others link once their pages exist)
 - [ ] Service pages link to the city pages and vice versa
 
 Done when: all pages live, re-indexed in Search Console (URL inspection → Request indexing).

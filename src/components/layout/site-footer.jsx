@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import { Link } from "react-router";
+import { cityByName } from "@/lib/cities";
 import { companyNav, serviceHref, services, site } from "@/lib/site";
 import { Logo } from "./logo";
 
@@ -55,7 +57,25 @@ export function SiteFooter() {
                   </a>{" "}
                   <span className="text-sm text-inverse-muted">Tel / WhatsApp</span>
                 </li>
-                <li className="text-inverse-muted">Service geography: {site.location}</li>
+                {/* Each city with its own page links to it (local search); the others stay plain text */}
+                <li className="text-inverse-muted">
+                  Service geography:{" "}
+                  {site.locations.map((name, i) => {
+                    const city = cityByName(name);
+                    return (
+                      <Fragment key={name}>
+                        {i > 0 && " · "}
+                        {city ? (
+                          <Link className="text-inverse-foreground transition-colors duration-280 hover:text-inverse-accent" to={city.path}>
+                            {name}
+                          </Link>
+                        ) : (
+                          name
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </li>
                 <li>
                   <Link className={link} to="/contact">
                     Request an Initial Discussion →
