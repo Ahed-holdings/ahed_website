@@ -13,7 +13,7 @@ export const cities = [
     region: "Ernakulam",
     metaTitle: "Business Advisory Firm in Kochi",
     metaDescription:
-      "Business advisory in Kochi for SMEs, family businesses and growing companies: strategy, performance, people, finance and systems, from diagnosis to implementation.",
+      "Business advisory in Kochi for SMEs and family businesses: strategy, performance, people, finance and systems, from diagnosis to implementation.",
     hero: {
       eyebrow: "Business advisory · Kochi",
       title: "Business Advisory for Kochi’s Growing Businesses",
