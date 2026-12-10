@@ -42,7 +42,7 @@ Why: Google must be able to find, read and trust the site before anything else c
 - [x] Fast site, mobile friendly, security headers
 - [x] Every page pre-rendered: Google gets the full text in the first download
 - [x] Own title + description + canonical address on every page
-- [x] robots.txt + sitemap.xml (13 pages), submitted in Search Console (read OK)
+- [x] robots.txt + sitemap.xml (14 pages incl. Kochi city page), submitted in Search Console (read OK; resubmit after new pages)
 - [x] Real 404s for unknown addresses
 - [x] Business details for Google (Organization data) + favicon (logo now shows in Search Console)
 - [x] Location shown on the site: Kochi · Kottayam · Ahmedabad
@@ -90,6 +90,24 @@ Why: we should write for what people actually search, and measure what works ins
       Ahmedabad / Kerala / Gujarat
 - [ ] Note the monthly searches for each in a sheet: keyword · searches/month · which page targets it
 - [ ] Share the sheet: pages and articles get written around the best ones
+
+**Target keywords (Dec 2026)** — what each page should rank for. Search volumes not checked yet: confirm the order
+with Keyword Planner and add the numbers here.
+
+| City | Main targets | Supporting (fewer searches, more ready to enquire) | Page |
+|---|---|---|---|
+| **Kochi** | business consultant in kochi · business consultants kochi · business advisory firm kochi · management consultant kochi · best business consultant in kochi | business consulting services kochi / ernakulam · SME consultant kochi · family business consultant kerala · business strategy consultant kochi · HR consultant kochi · ERP consultant kochi · business process consultant kochi · startup consultant kochi | /business-consultant-kochi (live) |
+| **Ahmedabad** | business consultant in ahmedabad · management consultant ahmedabad · business advisory firm ahmedabad | SME consultant gujarat · family business consultant ahmedabad | /business-consultant-ahmedabad (to build) |
+| **Kottayam** | business consultant kottayam · management consultant kottayam · business consultancy kottayam | — | /business-consultant-kottayam (to build) |
+
+"Best … in Kochi" and the map results depend mostly on Google reviews and the Business Profile (Phase 3), not the
+page alone.
+
+**Expected timeline** (Kochi): weeks 1–3 little or nothing (indexing) · weeks 3–8 positions ~30–60 · months 2–4 first
+page for the main targets, with reviews and a verified Business Profile. Kottayam is faster (less competition).
+
+**How to track them:** Search Console → Performance → tick *Average position* → *+ Add filter → Query → Queries
+containing* `kochi`, then `ernakulam`, `kottayam`, `ahmedabad`, `consultant`. Note position and impressions monthly.
 
 **2b. Measurement routine (every Monday, 10 minutes)**
 - [ ] Search Console → **Performance**: tick *Average position*; check **Queries** (what people searched) and
