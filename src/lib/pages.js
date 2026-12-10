@@ -1,3 +1,4 @@
+import { cities } from "./cities.js";
 import { services } from "./site.js";
 
 /**
@@ -13,4 +14,5 @@ export const pages = [
   "/industries",
   "/insights",
   "/contact",
+  ...cities.map((c) => c.path),
 ];

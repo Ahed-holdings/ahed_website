@@ -22,6 +22,15 @@ ProfessionalService with `areaServed` cities, `knowsAbout` (13 expertise topics)
 other indexable page a BreadcrumbList; service pages a Service. Each service photo has `imageAlt` in `lib/site.js`
 (describes the actual photo + search words), used by the home cards, the Services grid and the service page hero.
 Decorative duplicates (outcome photo, Insights cards) keep alt="". Add social profile URLs to `sameAs` when they exist.
+**City pages** (local search): `/business-consultant-kochi` (Ahmedabad and Kottayam to follow). One template
+`src/pages/city.jsx`, all text + meta in `src/lib/cities.js` (client-approved; drafts in `docs/drafts/`). Each city's
+text must be genuinely different, not the name swapped. Adding a city there adds its route, sitemap entry,
+pre-rendered file and footer link ("Service geography" line) automatically. Hidden data per city page:
+BreadcrumbList + ProfessionalService (`areaServed` city + district, `makesOffer`) + FAQPage. City pages are the one
+exception to "no city names in titles" ("Business Advisory Firm in Kochi | Ahed – Always Ahead", approved).
+Design (short text by request): text-only navy hero with buttons (no photo, by request); one-statement intro; "Who we work with"
+as raised-navy bento cards (`data-inverse` on the grid, first card tall from lg); services as navy photo cards
+(2 wide + 3); four gold-ruled points on navy; FAQ as open/close rows (`<details>`, first open).
 
 ## Stack
 - **Vite 8 + React 19**, plain JavaScript: components are `.jsx`, other modules `.js` (no TypeScript).
@@ -85,7 +94,8 @@ src/
   index.css                     Design tokens (OKLCH, :root) + Tailwind @theme + custom variants/utilities
   pages/                        One file per route: home, about, services, service-detail (6 services,
                                 one template, data from lib/site.js, unknown slug → 404), how-we-work,
-                                industries, insights, contact, not-found
+                                industries, insights, contact, city (city landing pages, data from
+                                lib/cities.js), not-found
   components/
     ui.jsx                      Building blocks: Eyebrow, ButtonLink, Section, SectionHead, IconCard,
                                 Checklist, Feature, MethodSteps, Timeline, cardClass, muted, cx, delay
@@ -95,6 +105,7 @@ src/
     sections/                   Page sections: page-hero, cta-band, service-card, card-swap, challenge-stack, scroll-stack, service-stack, flowing-menu, engagement-menu,
                                 insights-list, contact-form
   lib/site.js                   Site name, address (url), default description, nav, contact details, all service content
+  lib/cities.js                 City landing pages: approved text, meta, FAQ (one entry per city)
   lib/pages.js                  Every public page path (sitemap + pre-rendering)
   lib/email-check.js            Contact form email typo suggestion + domain check
 scripts/prerender.mjs           Writes the pre-rendered pages, 404.html and _redirects after the build

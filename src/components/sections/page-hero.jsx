@@ -5,9 +5,9 @@ import { cx, delay, Eyebrow } from "../ui";
  * Navy page hero shared by every inner page.
  * With an image, from 720px wide it fills the screen below the header (text and photo fit in one view;
  * the photo's height is capped by the screen). Without an image it keeps a natural height.
- * No breadcrumb trail (removed on request): eyebrow, heading and intro only.
+ * No breadcrumb trail (removed on request): eyebrow, heading and intro (children: optional buttons below it).
  */
-export function PageHero({ eyebrow, title, lead, image, imageAlt = "" }) {
+export function PageHero({ eyebrow, title, lead, image, imageAlt = "", children }) {
   return (
     <section
       data-inverse
@@ -23,6 +23,8 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt = "" }) {
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="text-h1">{title}</h1>
           <p className="text-lead text-inverse-muted short:text-base">{lead}</p>
+          {/* Optional buttons under the intro (city pages) */}
+          {children && <div className="mt-2 flex flex-wrap gap-3">{children}</div>}
         </div>
         {image && (
           <div

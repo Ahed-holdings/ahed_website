@@ -4,6 +4,7 @@
  * 404 page with a real 404 status. Add new pages here AND to the page list in src/lib/pages.js.
  */
 import { RootLayout } from "@/components/layout/root-layout";
+import { cities } from "@/lib/cities";
 
 /**
  * Each page is its own JavaScript file, loaded only when that page is visited (performance: the home page no longer
@@ -24,6 +25,8 @@ export const routes = [
       { path: "industries", lazy: page(() => import("@/pages/industries")) },
       { path: "insights", lazy: page(() => import("@/pages/insights")) },
       { path: "contact", lazy: page(() => import("@/pages/contact")) },
+      // City landing pages (/business-consultant-kochi, …): one template, text in src/lib/cities.js
+      ...cities.map((c) => ({ path: c.path.slice(1), lazy: page(() => import("@/pages/city")) })),
       { path: "*", lazy: page(() => import("@/pages/not-found")) },
     ],
   },
